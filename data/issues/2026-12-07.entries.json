@@ -1,0 +1,691 @@
+[
+  {
+    "id": "arxiv-2612.01397",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-02",
+    "event_time_original": "arXiv v1 提交 Tue, 1 Dec 2026 09:39:39 UTC；首次公开日期按公告排期并结合项目资料核对",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "paper",
+    "placement": "research",
+    "topics": [
+      "地形感知",
+      "人形运动",
+      "强化学习"
+    ],
+    "geography": [
+      "新加坡",
+      "美国"
+    ],
+    "entities": [
+      "National University of Singapore",
+      "General Robotics"
+    ],
+    "title_original": "SOLE Searching: Simulated Foot Drops for Perceptive Humanoid Locomotion",
+    "title_zh": "SOLE 用仿真落足试验预测可信落脚点",
+    "title_en": "SOLE Searching: Simulated Foot Drops for Perceptive Humanoid Locomotion",
+    "summary_zh": "作者用仿真落足数据监督编码器，同时预测地形高度和落足支撑概率。",
+    "summary_en": "The authors train a terrain encoder on simulated foot drops to predict height and foothold support probability.",
+    "limitations_zh": "成功率来自论文评估；零样本真机演示与该组总体成功率分开看。",
+    "evidence_status": "preprint",
+    "deployment_stage": "not_applicable",
+    "primary_url": "https://arxiv.org/abs/2612.01397v1",
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2612.01397v1",
+      "https://arxiv.org/html/2612.01397v1",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license",
+      "https://genrobo.github.io/SOLE/",
+      "https://www.generalrobotics.company/"
+    ],
+    "score": {
+      "novelty": 2,
+      "impact": 2,
+      "evidence": 2,
+      "utility": 2
+    },
+    "featured": true,
+    "importance_rank": 1,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2612.01397",
+    "paper_source_type": "primary",
+    "first_author_name": "Shivam Sood",
+    "paper_authors": [
+      "Shivam Sood",
+      "Viswesh Nagaswamy Rajesh",
+      "Somnath Sendhil Kumar",
+      "Sangkyung Kwak",
+      "Jeric Lew",
+      "Srujan Deolasee",
+      "JungEun Kim",
+      "Chengyang He",
+      "Jonathan Huang",
+      "Guillaume Sartoretti"
+    ],
+    "first_author_affiliations": [
+      "National University of Singapore，新加坡",
+      "General Robotics，美国"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2612.01397v1",
+    "corresponding_authors": [
+      {
+        "name": "Shivam Sood",
+        "affiliations": [
+          "National University of Singapore，新加坡",
+          "General Robotics，美国"
+        ],
+        "source_url": "https://arxiv.org/pdf/2612.01397v1"
+      }
+    ],
+    "abstract_original": "What should a legged robot's perception tell its policy about the terrain ahead? Most methods provide only geometric observations, leaving the policy to implicitly discover which footholds offer reliable support. We show that simulation can predict which footholds will hold before a policy is trained. We present SOLE, where we drop the robot's foot and ankle across simulated terrain under random loads and pushes, and estimate, for every part of a terrain, the probability that the foot holds there, the foothold affordance. We use these labels to supervise a small recurrent encoder that predicts the affordance and the terrain height from onboard LiDAR and depth. In downstream reinforcement learning, the same labels steer locomotion toward higher-affordance footholds. With SOLE, the policy learns twice as fast as a policy trained on height maps alone. Across 34 terrain types, our Unitree G1 policy achieves a 95% success rate, compared to 89% with height maps alone and 84% for the current state-of-the-art baseline. On the most challenging terrains, including stepping stones, beams, and pallet gaps, our policy achieves a 75% success rate, compared to 47% and 51%, respectively. It even outperforms the baseline's privileged teacher model, conditioned on the ground-truth terrain. SOLE runs zero-shot on hardware in challenging and dynamic terrains, including walking up a moving escalator, using only onboard sensing.",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2612.01397v1",
+    "abstract_zh_translation": "腿式机器人应该从感知中获知前方地形的哪些信息？多数方法只提供几何观测，让策略隐式发现哪些落脚点能可靠提供支撑。我们表明，在训练策略之前，仿真就可以预测哪些落脚点能够支撑机器人。我们提出 SOLE：让机器人的足部和踝部在仿真地形上的各处落下，并施加随机负荷和推力，估计每处地形能够支撑足部的概率，也就是落足可供性。我们用这些标签监督一个小型循环编码器，使其根据机载激光雷达和深度信息预测落足可供性与地形高度。在下游强化学习中，同一批标签引导机器人选取可供性更高的落脚点。相较只用高度图的策略，SOLE 策略的学习速度为其两倍。在 34 类地形上，我们的 Unitree G1 策略成功率为 95%，仅使用高度图为 89%，当前最佳基线为 84%。在踏石、横梁和托盘间隙等最难地形上，三者的成功率分别为 75%、47% 和 51%。SOLE 甚至超过了使用真实地形作为条件输入的基线特权教师模型。SOLE 只用机载传感器即可零样本在真机上应对具有挑战性和动态变化的地形，包括走上运行中的自动扶梯。",
+    "abstract_credit": "作者见上。arXiv:2612.01397v1 摘要元数据采用 CC0 1.0。中文译文由 RoboticsNews AI 辅助翻译。",
+    "publication_status": "preprint",
+    "code_url": null
+  },
+  {
+    "id": "arxiv-2611.41643",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-01",
+    "event_time_original": "arXiv v1 提交 Mon, 30 Nov 2026 17:05:10 UTC；首次公开日期按公告排期并结合项目资料核对",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "paper",
+    "placement": "research",
+    "topics": [
+      "全身控制",
+      "行为基座",
+      "世界模型"
+    ],
+    "geography": [
+      "中国"
+    ],
+    "entities": [
+      "Horizon Robotics HoloMotion Team"
+    ],
+    "title_original": "HoloMotion-2 Technical Report",
+    "title_zh": "HoloMotion-2 用同一策略处理稠密和稀疏全身指令",
+    "title_en": "HoloMotion-2 Technical Report",
+    "summary_zh": "地平线技术报告用模仿学习与可微世界模型后训练，让人形控制器接受不同比例的目标点和动作命令。",
+    "summary_en": "A single humanoid controller handles dense trajectories and sparse commands after imitation learning and differentiable world-model post-training.",
+    "limitations_zh": "相对提升来自作者所用运动跟踪基准；技术报告所述版本与已公开旧版权重需要区分。",
+    "evidence_status": "preprint",
+    "deployment_stage": "not_applicable",
+    "primary_url": "https://arxiv.org/abs/2611.41643v1",
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2611.41643v1",
+      "https://arxiv.org/html/2611.41643v1",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license",
+      "https://www.horizon.auto/news/technology/490",
+      "https://github.com/HorizonRobotics/HoloMotion"
+    ],
+    "score": {
+      "novelty": 2,
+      "impact": 2,
+      "evidence": 2,
+      "utility": 2
+    },
+    "featured": true,
+    "importance_rank": 2,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2611.41643",
+    "paper_source_type": "primary",
+    "first_author_name": "Liu Liu",
+    "paper_authors": [
+      "Liu Liu",
+      "Xihan Ma",
+      "Lulu Cao",
+      "Xuyuan Miao",
+      "Bo Zhang",
+      "Zhengchen Wu",
+      "Min Du",
+      "Kaihui Wang",
+      "Yucheng Wang",
+      "Zhizhong Su"
+    ],
+    "first_author_affiliations": [
+      "Horizon Robotics HoloMotion Team，中国"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2611.41643v1",
+    "corresponding_authors": [
+      {
+        "name": "Zhizhong Su",
+        "affiliations": [
+          "Horizon Robotics HoloMotion Team，中国"
+        ],
+        "source_url": "https://arxiv.org/pdf/2611.41643v1"
+      }
+    ],
+    "abstract_original": "Achieving general purpose humanoid control requires moving beyond rigid, single format tracking interfaces to serve diverse upstream systems, from teleoperators and motion planners to high level embodied agents. This calls for a universal wholebody controller capable of executing any command spanning spatially and temporally sparse pose targets, task level goals, and ultimately multimodal instructions such as natural language. However, mapping such under-specified commands to physically viable whole body motion is severely under constrained and multimodal. Toward this vision, we present HoloMotion2, a generative behavior foundation model trained in two stages. First, we train a sparse prior and latent routed Mixture of Experts (MoE) state action flow policy via behavior cloning and DAgger, distilling dense demonstrations to handle spatial and temporally sparse commands. Second, we perform physical post training via closed loop RL with a differentiable world model, eliminating sample likelihood estimation by back propagating multistep reward gradients directly through the learned dynamics and the flow solver. As a result, a single controller seamlessly executes both dense motion sequences and sparse task commands. Across major general motion tracking benchmarks, including HumanTracker and MotionChallenge, world model optimization improves tracking success by over 50% over supervised imitation and achieves state of the art performance over published baselines. Real-world deployments on Unitree G1 across diverse downstream tasks further demonstrate its physical robustness and generalization. Our code and model will be released soon.",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2611.41643v1",
+    "abstract_zh_translation": "为了让遥操作、运动规划和上层具身智能体等不同上游系统使用同一套人形控制，控制器需要超越僵化的单一格式跟踪接口，支持时空稀疏的姿态目标、任务级目标，以及最终包括自然语言在内的多模态指令。然而，从此类欠明确的指令生成物理可行的全身动作，约束严重不足且可能有多种解。为此，我们提出用两阶段训练的生成式行为基础模型 HoloMotion-2。第一阶段用行为克隆和 DAgger 训练稀疏先验、以及经潜变量路由的混合专家状态—动作流策略，从稠密示范中提炼处理时空稀疏指令的能力。第二阶段用可微世界模型进行闭环强化学习后训练，让多步奖励梯度直接穿过学得的动力学和流求解器反向传播，无需估计样本似然。于是同一控制器可执行稠密动作序列与稀疏任务指令。作者报告，在 HumanTracker 和 MotionChallenge 等通用动作跟踪基准上，世界模型优化使跟踪成功率较监督模仿相对提高超过 50%，比已公布的基线表现更好。Unitree G1 的多种下游实机实验进一步展示了物理鲁棒性与泛化能力。作者表示将发布代码和模型。",
+    "abstract_credit": "作者见上。arXiv:2611.41643v1 摘要元数据采用 CC0 1.0。中文译文由 RoboticsNews AI 辅助翻译。",
+    "publication_status": "preprint",
+    "code_url": "https://github.com/HorizonRobotics/HoloMotion"
+  },
+  {
+    "id": "arxiv-2611.40248",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-01",
+    "event_time_original": "arXiv v1 提交 Mon, 30 Nov 2026 01:23:19 UTC；首次公开日期按公告排期并结合项目资料核对",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "paper",
+    "placement": "research",
+    "topics": [
+      "全身跟踪",
+      "遥操作",
+      "动作数据"
+    ],
+    "geography": [
+      "美国"
+    ],
+    "entities": [
+      "Amazon FAR (Frontier AI & Robotics)"
+    ],
+    "title_original": "Holosoma-Tracker: Open, Reproducible, and Deployable Humanoid Whole-body Tracking",
+    "title_zh": "Holosoma-Tracker 发布 G1 全身动作跟踪方案",
+    "title_en": "Holosoma-Tracker: Open, Reproducible, and Deployable Humanoid Whole-body Tracking",
+    "summary_zh": "Amazon FAR 用公开动作数据训练 G1 跟踪器，在统一协议下比较九种已发布基线，并测试真机遥操作。",
+    "summary_en": "Amazon FAR trains a G1 tracker on public motion data and compares nine released baselines under one protocol, with hardware and teleoperation tests.",
+    "limitations_zh": "全局版的漂移改善依赖所使用的世界位姿估计来源；测试结果不代表所有任务。",
+    "evidence_status": "preprint",
+    "deployment_stage": "not_applicable",
+    "primary_url": "https://arxiv.org/abs/2611.40248v1",
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2611.40248v1",
+      "https://arxiv.org/html/2611.40248v1",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license",
+      "https://amazon-far.github.io/holosoma-tracker/",
+      "https://github.com/amazon-far/holosoma",
+      "https://x.com/jinkuncao/status/2127506307842490404"
+    ],
+    "score": {
+      "novelty": 1,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 1
+    },
+    "featured": false,
+    "importance_rank": 3,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2611.40248",
+    "paper_source_type": "primary",
+    "first_author_name": "Jinkun Cao",
+    "paper_authors": [
+      "Jinkun Cao",
+      "Shibo Zhao",
+      "Adam Setapen",
+      "Guanya Shi",
+      "Karen Liu",
+      "Pieter Abbeel",
+      "Rocky Duan",
+      "Carmelo Sferrazza"
+    ],
+    "first_author_affiliations": [
+      "Amazon FAR (Frontier AI & Robotics)，美国"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2611.40248v1",
+    "corresponding_authors": [],
+    "abstract_original": "Whole-body motion trackers turn human motion into commands for humanoid robots, and have become a core tool for teleoperation and data collection. In this work, we present Holosoma-Tracker, an open, reproducible, and deployable whole-body tracker for the Unitree G1. Holosoma-Tracker is open, as it is trained exclusively on public motion data, about 850 hours from five datasets, and the tracker is released with its code, checkpoints, and evaluation protocol. It is reproducible, as a single fixed protocol evaluates our trackers and nine released baselines under the same conditions. It is deployable, as we evaluate it on the real robot, both under motion capture and in a teleoperation study across operators and tasks. Its local version, Holosoma-Local, supports high-throughput teleoperation with a high success rate on the tasks that we test. Its global version, Holosoma-Global, additionally observes the world pose of the robot, and, on hardware, reduces the root drift of the local trackers about tenfold with motion capture and fivefold with lidar-inertial odometry. Finally, the recipe is general, as it trains a tracker not only with PPO, but also with the off-policy FastSAC and with the world-model-based SuperMimic.",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2611.40248v1",
+    "abstract_zh_translation": "全身动作跟踪器将人类动作转换为人形机器人的控制命令，已成为遥操作与数据采集的核心工具。我们提出 Holosoma-Tracker，一个面向 Unitree G1 的开放、可复现、可部署的全身跟踪器。开放性在于它只用公开动作数据训练，即五个数据集约 850 小时的数据，并公开代码、检查点及评测协议。可复现性在于使用一套固定协议，在相同条件下测评我们的跟踪器及九种已发布基线。可部署性在于我们在真机上进行评测，包括动作捕捉条件下的实验，以及覆盖不同操作员和任务的遥操作研究。局部版 Holosoma-Local 支持高吞吐遥操作，在测试任务中有较高成功率。全局版 Holosoma-Global 还观测机器人在世界坐标系中的位姿；实机中，相较局部跟踪器，使用动作捕捉时根节点漂移约降至十分之一，使用激光雷达惯性里程计时约降至五分之一。最后，我们的方法具有通用性，不仅可用 PPO 训练，还可用离策略 FastSAC 和基于世界模型的 SuperMimic。",
+    "abstract_credit": "作者见上。arXiv:2611.40248v1 摘要元数据采用 CC0 1.0。中文译文由 RoboticsNews AI 辅助翻译。",
+    "publication_status": "preprint",
+    "code_url": "https://github.com/amazon-far/holosoma"
+  },
+  {
+    "id": "arxiv-2612.03747",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-03",
+    "event_time_original": "arXiv v1 提交 Wed, 2 Dec 2026 12:36:19 UTC；首次公开日期按公告排期并结合项目资料核对",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "paper",
+    "placement": "paper_briefs",
+    "topics": [
+      "仿真到现实",
+      "人形运动",
+      "固件"
+    ],
+    "geography": [
+      "新加坡"
+    ],
+    "entities": [
+      "Menlo Research"
+    ],
+    "title_original": "What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid",
+    "title_zh": "Asimov 1 对齐固件与仿真，让同一运动策略跨三台组装机迁移",
+    "title_en": "What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid",
+    "summary_zh": "研究者记录固件和训练之间的关键接口，并报告同一策略可在三台独立组装的 Asimov 1 上使用。",
+    "summary_en": "The authors document firmware and training interface choices and report one policy transferring to three independently assembled Asimov 1 units.",
+    "limitations_zh": "三台设备同属一种设计，不证明可跨本体迁移；稿件尚未同行评审。",
+    "evidence_status": "preprint",
+    "deployment_stage": "not_applicable",
+    "primary_url": "https://arxiv.org/abs/2612.03747v1",
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2612.03747v1",
+      "https://arxiv.org/html/2612.03747v1",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license",
+      "https://menlo.ai/handbook/about",
+      "https://github.com/menloresearch/cyclotron"
+    ],
+    "score": {
+      "novelty": 1,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 1
+    },
+    "featured": false,
+    "importance_rank": 4,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2612.03747",
+    "paper_source_type": "primary",
+    "first_author_name": "Ariel Bowen Hu",
+    "paper_authors": [
+      "Ariel Bowen Hu",
+      "Ishneet Sukhvinder Singh",
+      "Jasshan Kumeresh",
+      "Zhi Yoong Lim",
+      "Alejandro Elias Garcia",
+      "Jia Qi Yip",
+      "Selim Arguel"
+    ],
+    "first_author_affiliations": [
+      "Menlo Research，新加坡"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2612.03747v1",
+    "corresponding_authors": [],
+    "abstract_original": "Humanoid locomotion policies trained with reinforcement learning in simulation are increasingly deployed on real robots, supported by sim-to-real techniques such as domain randomization and actuator modeling. Most such deployments use commercial humanoids that ship with firmware and reference training code, so the interface and training choices that decide transfer are already made. On new humanoids, these choices must be made from scratch, yet how to make them is rarely documented. We address this on Asimov 1, an open-source humanoid for which we build the firmware and training pipeline ourselves. We describe how each choice is made and matched to simulation, and identify which mismatches must be modeled explicitly rather than randomized. With these layers matched, a single policy transfers to three independently assembled units without per-robot tuning, achieving omnidirectional walking that withstands kicks and remains stable on four floor surfaces. We release our training code at https://github.com/menloresearch/cyclotron.",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2612.03747v1",
+    "abstract_zh_translation": "在仿真中用强化学习训练的人形运动策略越来越多地部署到真机，这依靠域随机化与执行器建模等仿真到现实技术。多数部署使用配有固件与参考训练代码的商业人形机器人，决定迁移效果的接口和训练选择已由平台预先做出。对新造的人形机器人，需要从头作出这些选择，如何做却鲜有记录。我们以自行构建固件与训练流程的开源人形机器人 Asimov 1 为例，说明如何做出这些选择并与仿真匹配，以及哪些失配应显式建模而非随机化。在这些层面完成匹配后，同一策略不经逐机调参便可迁移到三台独立组装的设备，实现全向行走，可承受踢击，并在四种地面上保持稳定。我们在 https://github.com/menloresearch/cyclotron 公开训练代码。",
+    "abstract_credit": "作者见上。arXiv:2612.03747v1 摘要元数据采用 CC0 1.0。中文译文由 RoboticsNews AI 辅助翻译。",
+    "publication_status": "preprint",
+    "code_url": "https://github.com/menloresearch/cyclotron"
+  },
+  {
+    "id": "arxiv-2612.05833",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-04",
+    "event_time_original": "arXiv v1 提交 Thu, 3 Dec 2026 14:45:34 UTC；首次公开日期按公告排期并结合项目资料核对",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "paper",
+    "placement": "paper_briefs",
+    "topics": [
+      "移动操作",
+      "视觉语言模型",
+      "动作适配"
+    ],
+    "geography": [
+      "美国",
+      "韩国"
+    ],
+    "entities": [
+      "Georgia Institute of Technology"
+    ],
+    "title_original": "ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors",
+    "title_zh": "ADLIB 让人形移动操作在动作适配失败时才请求重新决策",
+    "title_en": "ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors",
+    "summary_zh": "语言智能体从动作库选动作，轻量决策模型随场景变化调整执行，无法继续适配时才触发重新选择。",
+    "summary_en": "A language agent chooses a motion from a library; a faster model adapts execution and requests a new choice only when adaptation fails.",
+    "limitations_zh": "80.7% 与 36.7% 为论文模拟任务的对比，真实机器人展示未提供同规模成功率。",
+    "evidence_status": "preprint",
+    "deployment_stage": "not_applicable",
+    "primary_url": "https://arxiv.org/abs/2612.05833v1",
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2612.05833v1",
+      "https://arxiv.org/html/2612.05833v1",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license"
+    ],
+    "score": {
+      "novelty": 1,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 1
+    },
+    "featured": false,
+    "importance_rank": 5,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2612.05833",
+    "paper_source_type": "primary",
+    "first_author_name": "Wontaek Kim",
+    "paper_authors": [
+      "Wontaek Kim",
+      "Daesol Cho",
+      "Jeongeun Park",
+      "Minjung Kim",
+      "Chan Lee",
+      "Jennifer G. Kim",
+      "Sehoon Ha"
+    ],
+    "first_author_affiliations": [
+      "Georgia Institute of Technology，美国"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2612.05833v1",
+    "corresponding_authors": [
+      {
+        "name": "Jennifer G. Kim",
+        "affiliations": [
+          "Georgia Institute of Technology，美国"
+        ],
+        "source_url": "https://arxiv.org/pdf/2612.05833v1"
+      },
+      {
+        "name": "Sehoon Ha",
+        "affiliations": [
+          "Georgia Institute of Technology，美国"
+        ],
+        "source_url": "https://arxiv.org/pdf/2612.05833v1"
+      }
+    ],
+    "abstract_original": "A humanoid working among people must adjust its motion as the scene changes and reconsider what to do only when adjustment fails. Language models reason slowly, so agentic robot policies either follow a program written in advance or consult the model at every step. Neither decides when to reason: whether a change requires a new decision or only an adjustment of the running motion. We present ADLIB, a humanoid loco-manipulation system with on-demand reasoning. A language agent (LA) decides what by choosing a motion from a library. A fast decision model (DM), a non-generative vision-language model, decides how and when: it edits the motion to fit the scene, silently re-edits it as the scene changes, and asks the LA to rethink only when no fit remains. ADLIB needs only onboard RGB-D perception and no task-specific training. On 15 simulated tasks with moving targets, multi-step strategies, and fast dynamics, ADLIB succeeds in 80.7% of the episodes, whereas two recent agentic policies reach at most 36.7%. Ablations show that silent re-editing accounts for most of this advantage and that rethinking is still required when no edit suffices. On a real humanoid, ADLIB snatches a banana off a swinging string, crawls under a table to fetch a toy, and sets a bottle on a plate that a person holds out.",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2612.05833v1",
+    "abstract_zh_translation": "人形机器人在人群中工作时，必须随场景变化调整动作，只有调整失败时才需要重新决定做什么。语言模型推理较慢，因此现有智能体机器人策略要么遵循预写程序，要么每一步都查询模型；两种做法都不区分变化是否真的需要重新决策。我们提出 ADLIB，一种按需推理的人形移动操作系统。语言智能体从动作库选择动作，决定做什么；一个快速的非生成式视觉语言决策模型决定如何做以及何时调整：它编辑动作以适应场景，随变化在不调用语言智能体的情况下继续编辑，仅在已无合适动作时请求重新决策。ADLIB 仅需机载 RGB-D 感知，不需训练具体任务。在 15 项涉及移动目标、多步策略与快速动态的仿真任务中，ADLIB 成功完成 80.7% 的回合，而两种近期智能体策略最高为 36.7%。消融显示，无需重新调用语言智能体的反复编辑贡献了大部分优势；当编辑已经不足时，重做决策仍不可少。在真机上，ADLIB 能从摆动的绳上抓取香蕉、从桌下爬行取回玩具，并将瓶子放到人手持的托盘上。",
+    "abstract_credit": "作者见上。arXiv:2612.05833v1 摘要元数据采用 CC0 1.0。中文译文由 RoboticsNews AI 辅助翻译。",
+    "publication_status": "preprint",
+    "code_url": null
+  },
+  {
+    "id": "serve-shared-space-20261202",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-02",
+    "event_time_original": "2026-12-02",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "industry",
+    "placement": "industry",
+    "topics": [
+      "移动机器人",
+      "视觉导航",
+      "配送"
+    ],
+    "geography": [
+      "美国"
+    ],
+    "entities": [
+      "Serve Robotics"
+    ],
+    "title_original": "Serve Robotics rolls out a shared-space navigation model",
+    "title_zh": "Serve Robotics 推出面向人行道共享空间的导航模型",
+    "title_en": "Serve Robotics rolls out a shared-space navigation model",
+    "summary_zh": "厂商称新版导航用车队收集的真实经验训练；初期上线后人工干预约减少三分之一，拥挤环境行驶速度提高超过 50%。",
+    "summary_en": "Serve reports training on real fleet experience. In its early rollout, it reports about one-third fewer human interventions and over 50% higher speed in crowded settings.",
+    "limitations_zh": "数据由公司披露；未给出独立验证或完整的上线样本与统计方法。",
+    "evidence_status": "official_claim",
+    "deployment_stage": "pilot",
+    "primary_url": "https://serverobotics.com/blog/sidewalks-and-shared-spaces-the-next-frontier-for-autonomous-robots/index.html",
+    "supporting_urls": [
+      "https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/serve-robotics-launches-shared-space-foundation-model-bringing-end-to-end-autonomy-to-sidewalks.html"
+    ],
+    "score": {
+      "novelty": 2,
+      "impact": 2,
+      "evidence": 2,
+      "utility": 2
+    },
+    "featured": true,
+    "importance_rank": 10,
+    "editorial_status": "published"
+  },
+  {
+    "id": "amc-kyro-20261203",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-03",
+    "event_time_original": "2026-12-03",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "industry",
+    "placement": "industry",
+    "topics": [
+      "四足机器人",
+      "工业巡检",
+      "硬件"
+    ],
+    "geography": [
+      "美国"
+    ],
+    "entities": [
+      "AMC Robotics"
+    ],
+    "title_original": "AMC Robotics announces the start of Kyro quadruped production",
+    "title_zh": "AMC Robotics 宣布首款四足机器人 Kyro 开始生产",
+    "title_en": "AMC Robotics announces the start of Kyro quadruped production",
+    "summary_zh": "公司宣布已完成 Kyro 设计并启动生产，拟面向仓库、工业场地等设施的巡检需求。",
+    "summary_en": "The company says Kyro has moved from design completion into production for inspection use cases in warehouses and industrial facilities.",
+    "limitations_zh": "未公布产量、客户交付或第三方现场测试。",
+    "evidence_status": "official_claim",
+    "deployment_stage": "undisclosed",
+    "primary_url": "https://www.globenewswire.com/news-release/2026/12/03/3414676/0/en/amc-robotics-commences-production-of-kyro-its-first-quadruped-robot.html",
+    "supporting_urls": [],
+    "score": {
+      "novelty": 1,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 1
+    },
+    "featured": false,
+    "importance_rank": 11,
+    "editorial_status": "published"
+  },
+  {
+    "id": "carvolix-artedrone-20261204",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-04T01:00:00+08:00",
+    "event_time_original": "2026-12-03 18:00 CET",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "funding",
+    "placement": "industry",
+    "topics": [
+      "医疗机器人",
+      "磁控",
+      "研发资助"
+    ],
+    "geography": [
+      "法国"
+    ],
+    "entities": [
+      "Carvolix"
+    ],
+    "title_original": "Carvolix announces €1.98m in funding for its medical microrobot",
+    "title_zh": "Carvolix 公布磁控医疗微机器人项目获 198 万欧元资助",
+    "title_en": "Carvolix announces €1.98m in funding for its medical microrobot",
+    "summary_zh": "Carvolix 宣布法国 2030 计划为 ARTEDRONE 项目提供 198 万欧元支持，资金将用于完善系统和准备首次人体研究的监管申报。",
+    "summary_en": "Carvolix says France 2030 funding will support the ARTEDRONE system’s remaining development and preparation of a first-in-human regulatory submission.",
+    "limitations_zh": "仍处于临床前阶段，公司披露的结果不等同于人体疗效、上市许可或实际手术部署。",
+    "evidence_status": "official_claim",
+    "deployment_stage": "lab",
+    "primary_url": "https://nwr.eqs-cockpit.com/fncls2.ssx?code_str=RALAMYXIJV&fn=download2_file",
+    "supporting_urls": [],
+    "score": {
+      "novelty": 1,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 1
+    },
+    "featured": false,
+    "importance_rank": 12,
+    "editorial_status": "published"
+  },
+  {
+    "id": "mujoco-4-1-0",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-02T00:22:28+08:00",
+    "event_time_original": "2026-12-01 16:22:28 UTC（GitHub Releases）",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "open_source",
+    "placement": "ecosystem",
+    "topics": [
+      "仿真",
+      "接触动力学",
+      "开源"
+    ],
+    "geography": [
+      "美国"
+    ],
+    "entities": [
+      "Google DeepMind"
+    ],
+    "title_original": "MuJoCo 4.1.0 adds contact friction-mixing options",
+    "title_zh": "MuJoCo 4.1.0 新增接触摩擦混合选项",
+    "title_en": "MuJoCo 4.1.0 adds contact friction-mixing options",
+    "summary_zh": "同优先级接触可以在最大值、几何混合和最小值三种规则间选择，默认保留最大值。旧的逐几何体或逐柔性体 solmix 属性被移除，新全局 solmix 控制求解器参数组合。",
+    "summary_en": "Equal-priority contacts can use maximum, geometric or minimum friction mixing, with maximum as the default. The old per-geom/per-flex solmix is replaced by a global solver-parameter mixing option.",
+    "limitations_zh": "变更不代表仿真与实物摩擦更一致；旧模型升级后应按原任务复验接触行为。",
+    "evidence_status": "official_claim",
+    "deployment_stage": "not_applicable",
+    "primary_url": "https://mujoco.readthedocs.io/en/4.1.0/changelog.html#version-4-1-0-december-1-2026",
+    "supporting_urls": [
+      "https://github.com/google-deepmind/mujoco/releases/tag/4.1.0",
+      "https://pypi.org/project/mujoco-core/4.1.0/"
+    ],
+    "score": {
+      "novelty": 2,
+      "impact": 2,
+      "evidence": 2,
+      "utility": 2
+    },
+    "featured": true,
+    "importance_rank": 13,
+    "editorial_status": "published"
+  },
+  {
+    "id": "mini-pupper-v4-demo-20261204",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-04T11:27:00+08:00",
+    "event_time_original": "2026-12-04 03:27 UTC",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "open_source",
+    "placement": "ecosystem",
+    "topics": [
+      "四足机器人",
+      "ROS 2",
+      "强化学习"
+    ],
+    "geography": [
+      "开源社区"
+    ],
+    "entities": [
+      "MangDang"
+    ],
+    "title_original": "Mini Pupper v4 pairs ROS 2 navigation with a learned gait",
+    "title_zh": "Mini Pupper v4 展示 ROS 2 导航与仿真训练步态的实机联动",
+    "title_en": "Mini Pupper v4 pairs ROS 2 navigation with a learned gait",
+    "summary_zh": "维护者用 ROS 2 Nav2 下发速度指令，仿真训练的 PPO 策略以 50 Hz 输出关节目标，在小型实机障碍场内演示走过一处小台阶。步态训练脚本及检查点可查。",
+    "summary_en": "The real-robot demo combines Nav2 velocity commands and a simulation-trained PPO gait that emits joint targets at 50 Hz. The repository provides training recipes and checkpoints.",
+    "limitations_zh": "演示场只有一个小台阶，未说明大范围泛化；发布时 ROS 集成代码仍在准备。",
+    "evidence_status": "official_claim",
+    "deployment_stage": "demo",
+    "primary_url": "https://discourse.openrobotics.org/t/mini-pupper-v4-on-an-obstacle-course-ros-2-navigation-with-a-reinforcement-learned-walk/60564",
+    "supporting_urls": [
+      "https://github.com/mangdangroboticsclub/mini_pupper_4_rl"
+    ],
+    "score": {
+      "novelty": 1,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 1
+    },
+    "featured": false,
+    "importance_rank": 14,
+    "editorial_status": "published"
+  },
+  {
+    "id": "mofcom-legged-robots-63-20261130",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-11-30",
+    "event_time_original": "2026-11-30",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "policy",
+    "placement": "ecosystem",
+    "topics": [
+      "政策",
+      "足式机器人",
+      "出口合规"
+    ],
+    "geography": [
+      "中国"
+    ],
+    "entities": [
+      "商务部",
+      "海关总署"
+    ],
+    "title_original": "China announces export controls for certain legged-robot items",
+    "title_zh": "商务部、海关总署公布部分腿式机器人相关物项出口管制决定",
+    "title_en": "China announces export controls for certain legged-robot items",
+    "summary_zh": "第 63 号公告将部分腿式机器人相关物项纳入出口管制，覆盖公告界定的部分本体、相关零部件、软件和技术。",
+    "summary_en": "Announcement No. 63 sets export controls for specified legged robots and related parts, software and technology defined in the official notice.",
+    "limitations_zh": "不等同于全部腿式机器人受限；具体范围和许可义务以原公告为准。",
+    "evidence_status": "official_claim",
+    "deployment_stage": "not_applicable",
+    "primary_url": "https://www.mofcom.gov.cn/zcfb/zc/art/2026/art_3dac0e436e0540468103d3b43ce2c6c6.html",
+    "supporting_urls": [
+      "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_48e7624f8ab54dc9ab1128c998313fee.html"
+    ],
+    "score": {
+      "novelty": 1,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 1
+    },
+    "featured": false,
+    "importance_rank": 15,
+    "editorial_status": "published"
+  },
+  {
+    "id": "fda-robotic-workshop-20261202",
+    "issue_date": "2026-12-07",
+    "event_time_bj": "2026-12-02",
+    "event_time_original": "2026-12-02 10:00 EST；研讨会 12 月 2–3 日",
+    "first_seen_at": "2026-12-07T08:38:35+08:00",
+    "last_verified_at": "2026-12-07T08:38:35+08:00",
+    "category": "event",
+    "placement": "ecosystem",
+    "topics": [
+      "医疗机器人",
+      "远程操作",
+      "监管"
+    ],
+    "geography": [
+      "美国"
+    ],
+    "entities": [
+      "FDA"
+    ],
+    "title_original": "FDA workshop addresses benefit-risk for autonomous and teleoperated medical robots",
+    "title_zh": "FDA 举办自主与远程操控医疗机器人的获益风险研讨会",
+    "title_en": "FDA workshop addresses benefit-risk for autonomous and teleoperated medical robots",
+    "summary_zh": "美国 FDA 于当地 12 月 2–3 日举办公开研讨会，讨论具备自主或远程操控能力的医疗机器人如何评估获益与风险，并公开会议资料。",
+    "summary_en": "The FDA held a public workshop on December 2–3 on evaluating benefits and risks of robotic medical devices with autonomous or remote teleoperation features, with materials made public.",
+    "limitations_zh": "研讨会和配套讨论文件不构成最终监管指南或具体设备批准。",
+    "evidence_status": "official_claim",
+    "deployment_stage": "not_applicable",
+    "primary_url": "https://www.fda.gov/news-events/fda-meetings-conferences-and-workshops/public-workshop-evaluating-benefit-risk-robotic-medical-devices-autonomous-or-remote-teleoperation",
+    "supporting_urls": [
+      "https://www.fda.gov/medical-devices/products-and-medical-procedures/robotic-medical-devices"
+    ],
+    "score": {
+      "novelty": 1,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 1
+    },
+    "featured": false,
+    "importance_rank": 16,
+    "editorial_status": "published"
+  }
+]
