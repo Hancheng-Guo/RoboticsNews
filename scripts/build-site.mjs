@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { formatHtml } from './format-html.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dbPath = resolve(process.env.ROBOTICS_NEWS_DB ?? join(root, 'data', 'robotics_news.sqlite'));
@@ -41,7 +42,7 @@ function layout(title, body, archive = false, relativeRoot = '') {
   const navigation = archive
     ? `<a class="header-action" href="${relativeRoot}index.html">返回最新周报</a>`
     : `<a class="header-action" href="${relativeRoot}archive.html">历史周报</a>`;
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="机器人学研究进展周报：论文、技术和产业动态"><title>${html(title)} · RoboticsNews</title><link rel="icon" type="image/svg+xml" href="${relativeRoot}favicon.svg"><link rel="stylesheet" href="${relativeRoot}style.css"></head><body><header class="site-header"><div class="shell header-inner"><a class="brand" href="${relativeRoot}index.html">Robotics<span>News</span></a><span class="header-note">机器人学研究进展周报</span><nav aria-label="主导航">${navigation}</nav></div></header><div class="ai-disclosure" role="note"><div class="shell"><strong>AI生成</strong><span>内容由 AI 辅助整理与总结；请以每条所列来源为准。</span></div></div>${body}<footer class="site-footer"><div class="shell">RoboticsNews · 每周一追踪可核实的机器人学进展<br>项目主页：<a href="${url(projectUrl)}" target="_blank" rel="noopener noreferrer">${html(projectUrl)}</a></div></footer></body></html>`;
+  return formatHtml(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="机器人学研究进展周报：论文、技术和产业动态"><title>${html(title)} · RoboticsNews</title><link rel="icon" type="image/svg+xml" href="${relativeRoot}favicon.svg"><link rel="stylesheet" href="${relativeRoot}style.css"></head><body><header class="site-header"><div class="shell header-inner"><a class="brand" href="${relativeRoot}index.html">Robotics<span>News</span></a><span class="header-note">机器人学研究进展周报</span><nav aria-label="主导航">${navigation}</nav></div></header><div class="ai-disclosure" role="note"><div class="shell"><strong>AI生成</strong><span>内容由 AI 辅助整理与总结；请以每条所列来源为准。</span></div></div>${body}<footer class="site-footer"><div class="shell">RoboticsNews · 每周一追踪可核实的机器人学进展<br>项目主页：<a href="${url(projectUrl)}" target="_blank" rel="noopener noreferrer">${html(projectUrl)}</a></div></footer></body></html>`);
 }
 
 function archivePage() {
