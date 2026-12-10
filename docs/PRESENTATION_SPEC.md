@@ -61,7 +61,7 @@
 | 原文摘要 | 独立左侧竖线区块，`white-space: pre-wrap` | 保留原文换行；不要生成省略号或默认折叠摘要 |
 | 历史周报 | 首页导航按钮、归档页每期一行 | 日期与网页/PDF 超链接并排，窄屏不溢出 |
 
-样式源文件是 `site/style.css`。生成的 `site/index.html` 不是手工维护模板；持久的布局变更应改 `scripts/build-site.mjs` 与 CSS，再重新生成。当前页面为静态 HTML，不需要额外前端框架。
+样式源文件是 `site/style.css`，网站图标是 `site/favicon.svg`。`scripts/build-site.mjs` 的共用 `layout()` 会给首页、预告、归档页及 `digests/YYYY-MM-DD.html` 加入 SVG favicon 引用；归档网页使用 `../favicon.svg`，由 Pages 部署时复制的 `site/` 根目录解析。生成的 HTML 不是手工维护模板；持久的布局变更应改生成器及资源文件，再重新生成。当前页面为静态 HTML，不需要额外前端框架。
 
 HTML 应保留语义层级（页面标题、栏目标题、卡片标题）、正确的中英文 `lang`、可访问的链接文字。外部链接在新标签页打开时使用 `rel="noopener noreferrer"`。若增加图像，必须核查来源、许可、替代文本和移动端尺寸；当前模板以文字为主，没有必需配图。
 
@@ -87,6 +87,7 @@ PDF 论文条目包含：中英标题、证据及主题标签、日期、来源�
 
 - 确认生成命令成功，`site/index.html`、`site/current.json`、本期 `digests/YYYY-MM-DD.html` 和同名 PDF 存在且非空；PDF 可由工具读取页数与基本元数据。
 - 确认 `site/archive.html` 存在；对照 `digests/` 内每期 HTML/PDF 配对，核对每期恰有一行和两个可用链接，排序为刊期降序，并检查首页按钮和归档页返回入口。预告页也应保留归档入口。
+- 确认 `site/favicon.svg` 存在且是有效 SVG；首页和归档页引用 `favicon.svg`，每期历史网页引用 `../favicon.svg`，部署后均应返回同一图标。
 - 对照 `site/current.json` 核对网页中的刊期、统计窗口、条目数、栏目、`AI生成`、证据标签和来源链接；每个 `<article>` 恰有一条指向 `primary_url` 的链接。论文速览也应含可确认的作者姓名、单位核验状态、原文及译文或明确转述。
 - 能提取 PDF 文本时，核对刊期、`AI生成`、条目标题、重点标记所在条目、论文第一作者与通讯作者及其单位、摘要及译文；提取工具不能可靠处理某些字体时，记录这一限制。
 - 核对本期首页与历史 HTML 的条目内容一致、历史页样式与返回链接正确，并确认两种网页及 PDF 的末尾均有可访问的项目主页链接。

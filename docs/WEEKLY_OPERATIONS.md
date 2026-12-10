@@ -12,7 +12,7 @@
 | `site/index.html` | 当前网页；每次正式生成或预告生成都会覆盖 | 是 |
 | `site/archive.html` | 历史周报列表；每次生成网站时从 `digests/` 的 HTML/PDF 配对自动更新 | 是 |
 | `site/current.json` | 当前正式刊的机器可读公开数据；预告模式会删除 | 是，正式刊才存在 |
-| `site/style.css`、`site/.nojekyll` | 页面样式、Pages 静态站点配置 | 是 |
+| `site/style.css`、`site/favicon.svg`、`site/.nojekyll` | 页面样式、共用网站图标与 Pages 静态站点配置 | 是 |
 | `digests/YYYY-MM-DD.html`、`digests/YYYY-MM-DD.pdf` | 逐期网页与 PDF 成品；其他刊期文件应保留 | 是 |
 | `.github/workflows/pages.yml` | 监听 `site/**`、`digests/**`，将两目录组装后部署 GitHub Pages | 是 |
 
@@ -162,6 +162,7 @@ Remove-Item Env:ROBOTICS_NEWS_SITE_DIR, Env:ROBOTICS_NEWS_DIGEST_DIR
 - 日期是周一，窗口恰好是上周一至周日；没有把未结束的周报成完整刊，也没有因源站时区误放条目。
 - `site/current.json` 的 `date`、`coverage_start/end`、条目数与正文一致；每条来源链接可打开；没有 `claim_evidence_notes`、编辑说明或核查记录。
 - 首页和预告页均有“历史周报”按钮，指向 `archive.html`；归档页有返回首页入口。按文件名清点 `digests/YYYY-MM-DD.html` 与同名 PDF：每期恰好一行、一条历史网页链接和一条 PDF 链接，刊期由新到旧，无上级目录或修订版行。归档页列出的文件需在本次提交中存在，推送后抽查两个线上链接。
+- 首页、预告、归档及历史网页均引用 `site/favicon.svg`；历史网页的相对路径应为 `../favicon.svg`。换图标时改 `site/favicon.svg` 与共用模板，并检查 Pages 部署包中该文件可访问。
 - 每篇论文至少有可确认的日期和一位作者；作者按来源使用全名或缩写。对预印本逐篇检查 HTML/PDF 署名页和作者单位对应关系；第一作者及明确标记的通讯作者单位可核实时以“单位名，国家或地区”展示，并在数据中记录直接依据 URL。无明确通讯标记时公开写“论文未注明通讯作者”。摘要可转载时展示原文与必要译文，否则只展示明确标记的转述；转载来源也须标明。PDF 和网页表述一致，不出现全文贡献总结。
 - 网页和 PDF 的每个条目恰有一条可点击的 `primary_url` 来源链接；没有摘要、单位、通讯作者、许可、代码、数据或其他核查依据的附加链接。核查字段仍保存在条目归档和机器可读数据中，不得因页面简化而停止核验。期刊网页/PDF 和项目主页链接是条目外的导航，不计入条目链接数。
 - 企业宣称和预印本有恰当证据标签；数字、单位、会议/期刊状态、部署阶段及局限写法与原文一致。
