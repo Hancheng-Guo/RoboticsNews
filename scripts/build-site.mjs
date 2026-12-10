@@ -42,10 +42,11 @@ function layout(title, body, archive = false, relativeRoot = '') {
   const navigation = archive
     ? `<a class="header-action" href="${relativeRoot}index.html">返回最新周报</a>`
     : `<a class="header-action" href="${relativeRoot}archive.html">历史周报</a>`;
-  return formatHtml(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="机器人学研究进展周报：论文、技术和产业动态"><title>${html(title)} · RoboticsNews</title><link rel="icon" type="image/svg+xml" href="${relativeRoot}favicon.svg"><link rel="stylesheet" href="${relativeRoot}style.css"></head><body><header class="site-header"><div class="shell header-inner"><a class="brand" href="${relativeRoot}index.html">Robotics<span>News</span></a><span class="header-note">机器人学研究进展周报</span><nav aria-label="主导航">${navigation}</nav></div></header><div class="ai-disclosure" role="note"><div class="shell"><strong>AI生成</strong><span>内容由 AI 辅助整理与总结；请以每条所列来源为准。</span></div></div>${body}<footer class="site-footer"><div class="shell">RoboticsNews · 每周一追踪可核实的机器人学进展<br>项目主页：<a href="${url(projectUrl)}" target="_blank" rel="noopener noreferrer">${html(projectUrl)}</a></div></footer></body></html>`);
+  const archiveScript = archive ? '<script src="archive.js" defer></script>' : '';
+  return formatHtml(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="机器人学研究进展周报：论文、技术和产业动态"><title>${html(title)} · RoboticsNews</title><link rel="icon" type="image/svg+xml" href="${relativeRoot}favicon.svg"><link rel="stylesheet" href="${relativeRoot}style.css">${archiveScript}</head><body><header class="site-header"><div class="shell header-inner"><a class="brand" href="${relativeRoot}index.html">Robotics<span>News</span></a><span class="header-note">机器人学研究进展周报</span><nav aria-label="主导航">${navigation}</nav></div></header><div class="ai-disclosure" role="note"><div class="shell"><strong>AI生成</strong><span>内容由 AI 辅助整理与总结；请以每条所列来源为准。</span></div></div>${body}<footer class="site-footer"><div class="shell">RoboticsNews · 每周一追踪可核实的机器人学进展<br>项目主页：<a href="${url(projectUrl)}" target="_blank" rel="noopener noreferrer">${html(projectUrl)}</a></div></footer></body></html>`);
 }
 
-function archivePage() {
+function archivedIssues() {
   const pages = existsSync(digestDir)
     ? readdirSync(digestDir).filter(name => /^\d{4}-\d{2}-\d{2}\.html$/.test(name)).map(name => name.slice(0, 10))
     : [];
@@ -57,13 +58,40 @@ function archivePage() {
   if (missingPages.length || missingPdfs.length) {
     throw new Error(`Weekly archive is incomplete: missing HTML for ${missingPages.join(', ') || 'none'}; missing PDF for ${missingPdfs.join(', ') || 'none'}`);
   }
-  const issues = pages.sort((a, b) => b.localeCompare(a));
-  const rows = issues.map(date => {
+  return pages.sort((a, b) => b.localeCompare(a));
+}
+
+function halfYear(date) {
+  return `${date.slice(0, 4)}-H${Number(date.slice(5, 7)) <= 6 ? 1 : 2}`;
+}
+
+function halfYearLabel(period) {
+  return `${period.slice(0, 4)} ${period.endsWith('H1') ? '上半年' : '下半年'}`;
+}
+
+function archiveRows(issues) {
+  return issues.map(date => {
     const base = digestPublicBase.replace(/\/$/, '');
     return `<li class="archive-row"><span>${html(date)} 周报</span><div class="archive-links"><a href="${url(`${base}/${date}.html`)}">网页 ↗</a><a href="${url(`${base}/${date}.pdf`)}" target="_blank" rel="noopener noreferrer">PDF 文件 ↗</a></div></li>`;
   }).join('');
-  const body = `<main class="shell"><section class="hero archive-hero"><div class="eyebrow">WEEKLY ARCHIVE</div><h1>历史周报</h1><p class="hero-sub">按刊期查找机器人学研究进展周报的网页和 PDF。</p><div class="hero-meta"><span>${issues.length} 期周报</span></div></section>${issues.length ? `<ul class="archive-list">${rows}</ul>` : '<p class="empty archive-empty">暂无已归档的周报。</p>'}</main>`;
+}
+
+function archivePage() {
+  const issues = archivedIssues();
+  const periods = [...new Set(issues.map(halfYear))];
+  const pagination = periods.length > 1
+    ? `<nav class="archive-pagination" aria-label="按半年浏览周报" hidden><span>按半年浏览</span>${periods.map(period => `<button type="button" data-period="${period}" aria-controls="archive-${period}" aria-pressed="false">${halfYearLabel(period)}</button>`).join('')}</nav>`
+    : '';
+  const groups = periods.map(period => {
+    const dates = issues.filter(date => halfYear(date) === period);
+    return `<section class="archive-period" id="archive-${period}" data-period="${period}"><h2 class="archive-period-title">${halfYearLabel(period)} · ${dates.length} 期</h2><ul class="archive-list">${archiveRows(dates)}</ul></section>`;
+  }).join('');
+  const body = `<main class="shell"><section class="hero archive-hero"><div class="eyebrow">WEEKLY ARCHIVE</div><h1>历史周报</h1><p class="hero-sub">按刊期查找机器人学研究进展周报的网页和 PDF。</p><div class="hero-meta"><span>共 ${issues.length} 期周报</span></div></section>${pagination}${groups || '<p class="empty archive-empty">暂无已归档的周报。</p>'}</main>`;
   return layout('历史周报', body, true);
+}
+
+function writeArchivePage() {
+  writeFileSync(join(out, 'archive.html'), archivePage());
 }
 
 const labels = {
@@ -123,10 +151,13 @@ function main() {
   const sourceFavicon = join(root, 'site', 'favicon.svg');
   const targetFavicon = join(out, 'favicon.svg');
   if (targetFavicon !== sourceFavicon) writeFileSync(targetFavicon, readFileSync(sourceFavicon));
+  const sourceArchiveScript = join(root, 'site', 'archive.js');
+  const targetArchiveScript = join(out, 'archive.js');
+  if (targetArchiveScript !== sourceArchiveScript) writeFileSync(targetArchiveScript, readFileSync(sourceArchiveScript));
   if (process.argv.includes('--preview')) {
     rmSync(join(out, 'current.json'), { force: true });
     writeFileSync(join(out, 'index.html'), previewPage(date));
-    writeFileSync(join(out, 'archive.html'), archivePage());
+    writeArchivePage();
     console.log(`Built weekly preview for ${date}`);
     return;
   }
@@ -194,7 +225,7 @@ function main() {
   } else {
     writeFileSync(join(out, 'index.html'), emptyPage());
   }
-  writeFileSync(join(out, 'archive.html'), archivePage());
+  writeArchivePage();
   console.log(`Built ${out}; ${date}: ${entries.length} published entries`);
 }
 
