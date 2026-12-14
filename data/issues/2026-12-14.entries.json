@@ -1,0 +1,607 @@
+[
+  {
+    "id": "2026-12-14-mt-rwm",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-10 01:00 UTC (arXiv announcement)",
+    "event_time_bj": "2026-12-10T09:00:00+08:00",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "paper",
+    "placement": "research",
+    "title_original": "MT-RWM: A Multi-Terrain Robotic World Model for Sample-Efficient Training of Quadrupedal Locomotion Policies",
+    "title_zh": "MT-RWM：面向四足多地形运动的世界模型",
+    "title_en": "MT-RWM: A Multi-Terrain Robotic World Model for Sample-Efficient Training of Quadrupedal Locomotion Policies",
+    "summary_zh": "以地形和预测的足端接触约束修正世界模型，并在 Unitree Go2 实机上测试。",
+    "summary_en": "The authors refine a terrain-conditioned world model using predicted foot contacts and test the learned policy on a physical Unitree Go2.",
+    "why_it_matters_zh": "下楼测试的前向速度跟踪平均绝对误差为 0.074 m/s，对照 PPO-200M 为 0.225 m/s。",
+    "limitations_zh": "400 万和 2 亿是训练策略所用的物理模拟器交互次数，不是全部模型回放次数或训练耗时；实机证据限于论文所测条件。",
+    "primary_url": "https://arxiv.org/abs/2612.14899v1",
+    "topics": [
+      "四足机器人",
+      "世界模型",
+      "接触动力学"
+    ],
+    "geography": [
+      "中国"
+    ],
+    "entities": [
+      "华南理工大学自动化科学与工程学院"
+    ],
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2612.14899v1",
+      "https://arxiv.org/list/cs.RO/recent",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license"
+    ],
+    "featured": true,
+    "deployment_stage": "lab",
+    "evidence_status": "preprint",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 1,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2612.14899v1",
+    "paper_authors": [
+      "Yifan Liu",
+      "Fangyi Dai",
+      "Shiyuan Wang",
+      "Jiacai Wang",
+      "Changxin Huang",
+      "Yang Cong"
+    ],
+    "first_author_name": "Yifan Liu",
+    "first_author_affiliations": [
+      "华南理工大学自动化科学与工程学院，中国"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2612.14899v1",
+    "corresponding_authors": [],
+    "abstract_original": "Robotic world models can reduce the physics-simulator interactions and time required to train quadrupedal locomotion policies. However, learning accurate world models across diverse terrains remains challenging because of diverse contact dynamics. Terrain geometry also changes foot contact timing, making abrupt joint-velocity changes at touchdown difficult to predict. To address these challenges, this paper presents the Multi-Terrain Robotic World Model (MT-RWM) and an associated policy training framework. MT-RWM comprises a variational autoencoder-based terrain geometry encoder, the Action-Query-Based Primary World Model (AQPWM), and the World Model Local Corrector (WMLC). AQPWM combines encoded terrain representation with recent state-action history through a causal Transformer encoder and an action-query decoder to predict the next robot state, foot contacts, and terrain latent. WMLC then corrects the initial predicted state to improve consistency with foot contact constraints. We further develop the training framework for proprioceptive locomotion policies by integrating MT-RWM, Proximal Policy Optimization (PPO), and the teacher-student framework. Results show that MT-RWM achieves the lowest prediction error among the evaluated baselines and substantially reduces the physics-simulator interactions required for policy training. In real-world experiments, the resulting policy, trained with only 4 million physics-simulator interactions, achieves better control performance than a PPO baseline trained with 200 million interactions.",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2612.14899v1",
+    "abstract_zh_translation": "机器人世界模型可以减少训练四足运动策略所需的物理模拟器交互及时间。然而，不同地形的接触动力学各异，准确学习适用于多种地形的世界模型仍有困难。地形几何也会改变足端接触时刻，使触地时关节速度的突变难以预测。为解决这些问题，本文提出多地形机器人世界模型（MT-RWM）及配套的策略训练框架。MT-RWM 包含基于变分自编码器的地形几何编码器、基于动作查询的主世界模型（AQPWM）和世界模型局部修正器（WMLC）。AQPWM 通过因果 Transformer 编码器与动作查询解码器，将编码后的地形表示与近期状态—动作历史结合，预测下一时刻的机器人状态、足端接触和地形潜变量。WMLC 随后修正初始状态预测，使其更符合足端接触约束。我们进一步结合 MT-RWM、近端策略优化（PPO）和教师—学生框架，建立本体感知运动策略的训练框架。结果表明，MT-RWM 在所评估的各基线中预测误差最低，并显著减少了策略训练所需的物理模拟器交互。实机实验中，仅用 400 万次物理模拟器交互训练的策略，控制表现优于用 2 亿次交互训练的 PPO 基线。",
+    "abstract_credit": "原文：Yifan Liu, Fangyi Dai, Shiyuan Wang, Jiacai Wang, Changxin Huang, Yang Cong，arXiv:2612.14899v1 投稿摘要元数据（CC0）；中文译文：RoboticsNews（AI 生成）。",
+    "publication_status": "preprint",
+    "code_url": null,
+    "data_url": null
+  },
+  {
+    "id": "2026-12-14-force-priors",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-07 01:00 UTC (arXiv announcement)",
+    "event_time_bj": "2026-12-07T09:00:00+08:00",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "paper",
+    "placement": "research",
+    "title_original": "Beyond Motion Priors: Adversarial Force Priors for Generalizable Humanoid Parkour",
+    "title_zh": "对抗式力先验：让人形机器人学习与障碍物接触",
+    "title_en": "Beyond Motion Priors: Adversarial Force Priors for Generalizable Humanoid Parkour",
+    "summary_zh": "将仿真得到的接触力与身体加速度用于训练；实机部署不依赖直接测力。",
+    "summary_en": "Simulated contact forces and body accelerations inform training, while the deployed policy does not require force measurements.",
+    "why_it_matters_zh": "同一策略在论文报告的四种实机边界条件下完成 20 次试验中的 19 次。",
+    "limitations_zh": "实机样本有限，不能外推至任意障碍物；训练从一条重定向示范开始。",
+    "primary_url": "https://arxiv.org/abs/2612.07133v1",
+    "topics": [
+      "人形机器人",
+      "接触力",
+      "运动控制"
+    ],
+    "geography": [
+      "中国",
+      "澳大利亚"
+    ],
+    "entities": [
+      "香港科技大学（广州）",
+      "智元机器人"
+    ],
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2612.07133v1",
+      "https://arxiv.org/list/cs.RO/recent",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license"
+    ],
+    "featured": false,
+    "deployment_stage": "lab",
+    "evidence_status": "preprint",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 2,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2612.07133v1",
+    "paper_authors": [
+      "Haizhou Wang",
+      "Yiting He",
+      "Chaoyue Xing",
+      "Cailan Ling",
+      "Yulong Fu",
+      "Daqi Liu",
+      "Yiding Ji",
+      "Chencheng Dong"
+    ],
+    "first_author_name": "Haizhou Wang",
+    "first_author_affiliations": [
+      "香港科技大学（广州），中国",
+      "智元机器人，中国"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2612.07133v1",
+    "corresponding_authors": [
+      {
+        "name": "Yiding Ji",
+        "affiliations": [
+          "香港科技大学（广州），中国"
+        ],
+        "source_url": "https://arxiv.org/pdf/2612.07133v1"
+      },
+      {
+        "name": "Chencheng Dong",
+        "affiliations": [
+          "香港科技大学（广州），中国"
+        ],
+        "source_url": "https://arxiv.org/pdf/2612.07133v1"
+      }
+    ],
+    "abstract_original": "Humanoid parkour requires coordinated whole-body motion and precise physical interaction with obstacles. Existing motion-tracking approaches can reproduce complex parkour skills, but rely on paired motion-obstacle references whose limited coverage restricts adaptation to new obstacle conditions. Adversarial Motion Priors (AMP) avoid explicit reference tracking by regularizing policy behavior with a motion discriminator. However, because AMP primarily models kinematic motion without explicitly capturing robot-environment interaction, we find that motion priors alone provide insufficient guidance for reliable contact-rich parkour. To address this limitation, we propose Adversarial Force Priors (AFP), a force-aware learning framework that complements the kinematic motion prior with an interaction prior capturing full-body contact forces and the resulting body dynamics. Starting from a single retargeted parkour demonstration, we execute the motion in physics simulation to obtain contact forces and body accelerations. Two obstacle-conditioned discriminators then separately model kinematic motion and interaction dynamics, providing complementary adversarial rewards for policy learning. Combined with task rewards, these priors enable a single visuomotor policy to adapt its motion and interaction strategy to perceived obstacles without tracking the demonstration. At deployment, the policy requires only proprioception, depth observations, and velocity commands, without reference motions or force measurements. Simulation and real-world experiments demonstrate autonomous transitions between locomotion and parkour. The same policy achieves a 95% real-world success rate over 20 trials across four boundary conditions spanning obstacle heights of 70-130 cm and yaw angles up to +/-30 degrees.",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2612.07133v1",
+    "abstract_zh_translation": "人形机器人跑酷需要协调全身运动，并与障碍物准确互动。现有运动跟踪方法可复现复杂技能，但依赖运动与障碍物配对的参考数据，而有限的覆盖范围限制了对新障碍条件的适应。对抗式运动先验（AMP）用运动判别器来约束策略，从而避免显式跟踪参考运动。不过，AMP 主要建模运动学，未明确描述机器人与环境的相互作用，单靠运动先验难以为接触密集的跑酷提供可靠指导。为此，我们提出对抗式力先验（AFP）：一个在运动学先验之外加入相互作用先验的力感知学习框架，后者表征全身接触力及由此产生的身体动力学。从单条重定向跑酷示范出发，我们在物理仿真中执行该运动，得到接触力及身体加速度。两个以障碍物为条件的判别器分别建模运动学和交互动力学，为策略学习提供互补的对抗奖励。这些先验与任务奖励结合，使单一视觉运动策略无须跟踪示范便可根据感知到的障碍调整动作与交互策略。部署时策略只需本体感知、深度观测和速度指令，无须参考运动或力测量。仿真和实机实验展示了普通移动与跑酷之间的自主切换。同一策略在四种边界条件的 20 次实机试验中达到 95% 的成功率，障碍高度为 70–130 厘米，偏航角最大为 ±30°。",
+    "abstract_credit": "原文：Haizhou Wang, Yiting He, Chaoyue Xing, Cailan Ling, Yulong Fu, Daqi Liu, Yiding Ji, Chencheng Dong，arXiv:2612.07133v1 投稿摘要元数据（CC0）；中文译文：RoboticsNews（AI 生成）。",
+    "publication_status": "preprint",
+    "code_url": null,
+    "data_url": null
+  },
+  {
+    "id": "2026-12-14-autostagerl",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-07 01:00 UTC (arXiv announcement)",
+    "event_time_bj": "2026-12-07T09:00:00+08:00",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "paper",
+    "placement": "research",
+    "title_original": "AutoStageRL: From Human Video to Long-Horizon Loco-Manipulation Across Embodiments",
+    "title_zh": "AutoStageRL：从一段人类视频分阶段训练移动操作",
+    "title_en": "AutoStageRL: From Human Video to Long-Horizon Loco-Manipulation Across Embodiments",
+    "summary_zh": "先在合成状态上筛选各阶段的奖励，再训练策略；后续阶段仍对需要保留的早期技能给奖励。",
+    "summary_en": "The system tests candidate rewards on synthetic states before training and keeps relevant early-stage rewards active in later stages.",
+    "why_it_matters_zh": "论文中的奖励检查处理了站着不动也得分、任务早期没有有效反馈等问题。",
+    "limitations_zh": "试验限于论文的仿真机器人、三项任务及预训练全身控制器；未验证通用性或实机表现。",
+    "primary_url": "https://arxiv.org/abs/2612.06980v1",
+    "topics": [
+      "移动操作",
+      "强化学习",
+      "奖励设计"
+    ],
+    "geography": [
+      "中国香港"
+    ],
+    "entities": [
+      "香港中文大学机械与自动化工程学系"
+    ],
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2612.06980v1",
+      "https://arxiv.org/list/cs.RO/recent",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license"
+    ],
+    "featured": false,
+    "deployment_stage": "not_applicable",
+    "evidence_status": "preprint",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 3,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2612.06980v1",
+    "paper_authors": [
+      "Andrew Ting Yan Li",
+      "Zhelin Yang",
+      "Quentin Rouxel",
+      "Fei Chen"
+    ],
+    "first_author_name": "Andrew Ting Yan Li",
+    "first_author_affiliations": [
+      "香港中文大学机械与自动化工程学系，中国香港"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2612.06980v1",
+    "corresponding_authors": [],
+    "abstract_original": "Training a reinforcement learning (RL) policy for loco-manipulation requires an expert to shape a reward, a slow process even for a single skill. Long-horizon tasks are even harder: the expert must either write a complicated reward or divide the task into sub-tasks, write a reward for each, and keep each new reward from undoing the skills learned before it, and must redo all of it for every new robot. We present AutoStageRL, which turns one human video and a robot description into a trained policy for any type of embodiment. A vision-language model (VLM) decomposes a long-horizon task into stages (sub-tasks), reads the task's intent from the human video, and writes a reward for each stage, and one policy learns the stages in sequence on top of the robot's pretrained whole-body controller. Because 95% of the VLM's first-attempt sub-task rewards give no learning signal, two mechanisms make the generated rewards usable: reward checks reject untrainable rewards before any training, and a skill-continuity constraint keeps skills acquired in earlier stages rewarded in later stages. We show it on three types of embodiment, a quadruped manipulator (B1Z1), a humanoid (G1), and a wheeled manipulator (CURI), with one human video per task shared by all three. AutoStageRL reaches a 68.1-98.6% success rate on pick-and-lift, drawer opening, and carry-and-place, whereas Eureka-style baselines and an expert-designed reward never complete a task. With AutoStageRL, different embodiments can be taught a new task using only a human video, task observations, and a robot description.",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2612.06980v1",
+    "abstract_zh_translation": "为移动操作训练强化学习（RL）策略，需要专家设计奖励，即使只学一项技能也很耗时。长时程任务更难：专家要么编写一个复杂的奖励函数，要么把任务拆成子任务、分别设计奖励，并避免新奖励破坏先前习得的技能；而每换一种新机器人还需重做。我们提出 AutoStageRL，将一段人类视频及机器人描述转化为面向不同形态的训练后策略。视觉语言模型（VLM）把长时程任务拆成多个阶段（子任务），从视频读取任务意图，并为每个阶段编写奖励；单个策略在机器人预训练全身控制器的基础上依次学习各个阶段。由于 VLM 首次生成的子任务奖励有 95% 未提供有效学习信号，我们通过两种机制让生成的奖励可用：训练前的奖励检查剔除无法用于学习的奖励，技能连续性约束则为早期学到的技能在后续阶段继续提供奖励。我们在带机械臂的四足机器人（B1Z1）、人形机器人（G1）和轮式操作机器人（CURI）三种形态上进行展示，每项任务的同一段人类视频由三者共享。对于抓取抬升、拉开抽屉及搬运放置，AutoStageRL 的成功率为 68.1%–98.6%，而 Eureka 风格的基线及专家设计的奖励都未完成任务。AutoStageRL 只使用一段人类视频、任务观测和机器人描述，就可让不同形态的机器人学习新任务。",
+    "abstract_credit": "原文：Andrew Ting Yan Li, Zhelin Yang, Quentin Rouxel, Fei Chen，arXiv:2612.06980v1 投稿摘要元数据（CC0）；中文译文：RoboticsNews（AI 生成）。",
+    "publication_status": "preprint",
+    "code_url": "https://github.com/papers0314/AutoStageRL",
+    "data_url": null
+  },
+  {
+    "id": "2026-12-14-hybrid-transitions",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-11 01:00 UTC (arXiv announcement)",
+    "event_time_bj": "2026-12-11T09:00:00+08:00",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "paper",
+    "placement": "paper_briefs",
+    "title_original": "Model-Based Reinforcement Learning Through Hybrid Transitions",
+    "title_zh": "混合动力学切换下的基于模型强化学习",
+    "title_en": "Model-Based Reinforcement Learning Through Hybrid Transitions",
+    "summary_zh": "只修改 MuJoCo MJX 的反向计算，以纳入策略改变引起的接触时刻偏移。",
+    "summary_en": "The method accounts for policy-dependent contact timing in MuJoCo MJX gradients without changing the forward simulation.",
+    "why_it_matters_zh": "等仿真步数下，Go1 的平均回报为 7,694，对照短视野演员–评论家（SHAC）为 6,407。",
+    "limitations_zh": "仅为 Go1/G1 仿真；样本数优势不等于同比例耗时优势，也不是对 PPO 的直接修改。",
+    "primary_url": "https://arxiv.org/abs/2612.17195v1",
+    "topics": [
+      "可微仿真",
+      "接触动力学",
+      "强化学习"
+    ],
+    "geography": [
+      "美国",
+      "英国"
+    ],
+    "entities": [
+      "得克萨斯理工大学计算机科学系"
+    ],
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2612.17195v1",
+      "https://arxiv.org/list/cs.RO/recent",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license"
+    ],
+    "featured": false,
+    "deployment_stage": "not_applicable",
+    "evidence_status": "preprint",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 4,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2612.17195v1",
+    "paper_authors": [
+      "Noam Smilovich",
+      "Daniel Polani",
+      "Stas Tiomkin"
+    ],
+    "first_author_name": "Noam Smilovich",
+    "first_author_affiliations": [
+      "得克萨斯理工大学计算机科学系，美国"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2612.17195v1",
+    "corresponding_authors": [],
+    "abstract_original": "First-order model-based reinforcement learning (MBRL) trains robot policies efficiently by propagating gradients through a differentiable simulator. Contact-rich dynamics, however, are hybrid, and even a soft-contact simulator such as MuJoCo switches on contact forces abruptly when a contact engages. For a given policy, a small change in the parameters leads to a small change in the actions that, however, triggers a corresponding shift in contact times. Standard automatic differentiation ignores this effect and holds every contact time fixed. This drops a first-order term at every transition. Hybrid systems theory accounts for shifted transition times with the saltation matrix, which in recent work was chained through open-loop trajectories. We extend this correction to closed-loop policies and show that it reduces to a local change in backpropagation at each transition, applying in principle to any method that differentiates through a simulator. Every quantity needed for the correction is extracted directly from MuJoCo MJX and inserted strictly in the backward pass, leaving the forward physics unchanged. We regularize the correction at grazing and resting contacts, and an ablation study was conducted to show that this regularization is necessary. We demonstrate the method on two commercial robots in simulation. On the Unitree Go1 quadruped and G1 humanoid, the short-horizon actor-critic algorithm (SHAC) reaches about 20% higher mean return with the corrected gradient than with the standard one, and none of its runs fail, against a quarter of the standard runs on the G1. It reaches similar returns with 21-64x fewer samples than PPO and 3-8x fewer than SAC. Project page: https://mbrl-through-hybrid-transitions.netlify.app",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2612.17195v1",
+    "abstract_zh_translation": "一阶基于模型的强化学习（MBRL）通过在可微分模拟器中传播梯度，高效地训练机器人策略。不过，富接触动力学具有混合性质：即使是 MuJoCo 这样的软接触模拟器，也会在接触建立时突然开启接触力。对给定策略而言，参数的微小变化导致动作小幅改变，却也会相应改变接触时刻。标准自动微分忽略这一效应，将各次接触时刻视为固定值，因而在每次切换处丢失一项一阶项。混合系统理论使用跃变矩阵来计及切换时刻的偏移，近期工作曾将这种矩阵沿开环轨迹连乘。我们将这一修正推广到闭环策略，说明它可归结为在每个切换时刻对反向传播做局部修改，原则上适用于任何通过模拟器求导的方法。所需的量都直接从 MuJoCo MJX 中提取，仅在反向传播中插入修正，前向物理仿真保持不变。我们对掠碰和静止接触时的修正进行正则化；消融研究表明该正则化是必要的。我们在两款商用机器人模型上做仿真验证。在 Unitree Go1 四足机器人和 G1 人形机器人上，使用修正梯度的短视野演员–评论家算法（SHAC）的平均回报比原算法高约 20%，且修正版没有失败运行，而 G1 上的标准算法有四分之一的运行失败。修正版分别用约为 PPO 的 1/21–1/64、SAC 的 1/3–1/8 的样本量达到与两者相近的回报。项目页：https://mbrl-through-hybrid-transitions.netlify.app",
+    "abstract_credit": "原文：Noam Smilovich, Daniel Polani, Stas Tiomkin，arXiv:2612.17195v1 投稿摘要元数据（CC0）；中文译文：RoboticsNews（AI 生成）。",
+    "publication_status": "preprint",
+    "code_url": null,
+    "data_url": null
+  },
+  {
+    "id": "2026-12-14-humanoiddojo",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-09 01:00 UTC (arXiv announcement)",
+    "event_time_bj": "2026-12-09T09:00:00+08:00",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "paper",
+    "placement": "paper_briefs",
+    "title_original": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+    "title_zh": "HumanoidDojo：按阶段评估人形机器人的长时程移动操作",
+    "title_en": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+    "summary_zh": "把全身协调、灵巧手、触觉与实机任务分别纳入评测，同时记录任务完成进度。",
+    "summary_en": "The benchmark separates whole-body, dexterous-hand, tactile and physical-robot settings and grades progress by task stage.",
+    "why_it_matters_zh": "分阶段得分能区分失败发生在移动、操作还是后续环节，补充最终成功率。",
+    "limitations_zh": "四项实机任务不是全部仿真任务的实机复现，不能把两种设置的成绩直接等同。",
+    "primary_url": "https://arxiv.org/abs/2612.11989v1",
+    "topics": [
+      "人形机器人",
+      "操作",
+      "基准",
+      "触觉"
+    ],
+    "geography": [
+      "中国"
+    ],
+    "entities": [
+      "哈尔滨工业大学（深圳）",
+      "鹏城实验室"
+    ],
+    "supporting_urls": [
+      "https://arxiv.org/pdf/2612.11989v1",
+      "https://arxiv.org/list/cs.RO/recent",
+      "https://info.arxiv.org/help/availability.html#announcement-schedule",
+      "https://info.arxiv.org/help/policies/submission_agreement.html#metadata-license"
+    ],
+    "featured": false,
+    "deployment_stage": "not_applicable",
+    "evidence_status": "preprint",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 5,
+    "editorial_status": "published",
+    "paper_id": "arXiv:2612.11989v1",
+    "paper_authors": [
+      "Erxin Guo",
+      "Jiaxu Kang",
+      "Yucheng Huang",
+      "Jiangbo Pei",
+      "Feifan Wen",
+      "Senrong Chen",
+      "Maosheng Sun",
+      "Yujie Wei",
+      "Zerong Guan",
+      "Kaiyang Li",
+      "Xuhua Song",
+      "Wenxun Zheng",
+      "Shangchen Zhou",
+      "Guiping Cao",
+      "Weili Guan",
+      "Ruiheng Zhang",
+      "Xiu Su",
+      "Xiaoxiao Long",
+      "Qiang Zhang",
+      "Sicheng Zhao",
+      "Xiaobo Xia",
+      "Jufeng Yang",
+      "Bo Zhao",
+      "Tongliang Liu",
+      "Liang Lin",
+      "Cewu Lu",
+      "Yihong Gong",
+      "Tianmiao Wang",
+      "Shuo Yang"
+    ],
+    "first_author_name": "Erxin Guo",
+    "first_author_affiliations": [
+      "哈尔滨工业大学（深圳），中国",
+      "鹏城实验室，中国"
+    ],
+    "first_author_affiliation_source_url": "https://arxiv.org/pdf/2612.11989v1",
+    "corresponding_authors": [
+      {
+        "name": "Shuo Yang",
+        "affiliations": [
+          "哈尔滨工业大学（深圳），中国"
+        ],
+        "source_url": "https://arxiv.org/pdf/2612.11989v1"
+      }
+    ],
+    "abstract_original": "Despite significant advances in humanoid locomotion and manipulation, existing benchmarks primarily evaluate individual skills or their sequential compositions, overlooking the demands of whole-body coordination over long horizons. Hand dexterity and tactile perception, both central to human manipulation, also remain underrepresented. To address this gap, we introduce HumanoidDojo, a comprehensive humanoid loco-manipulation benchmark with tasks designed directly from practical workflows to preserve their inherent dependencies and physical constraints. HumanoidDojo consists of four evaluation settings. HumanoidDojo-Main includes 40 tasks across three difficulty levels in four realistic simulated environments, with diverse challenges in long-horizon execution and whole-body coordination. To broaden the scope of evaluation, HumanoidDojo-Dex introduces four whole-body dexterous manipulation tasks using a 20-DoF hand, while HumanoidDojo-Tac investigates the role of tactile feedback across eight tasks. HumanoidDojo-Real further extends evaluation beyond simulation through four real-world tasks. Beyond overall task success, we provide a fine-grained evaluation protocol with stage-wise assessments of task progress. We systematically benchmark representative VLA, WAM and agentic policies, establishing baselines and characterizing the capabilities and limitations of existing approaches. The datasets and source code are publicly available on the project website.",
+    "abstract_language": "en",
+    "abstract_source_url": "https://arxiv.org/abs/2612.11989v1",
+    "abstract_zh_translation": "尽管人形机器人的移动与操作已有显著进展，现有基准主要测单项技能或它们的顺序组合，忽略了长时程任务所需的全身协调。对人类操作十分重要的手部灵巧性和触觉感知也仍缺乏充分评估。为解决这些问题，我们提出 HumanoidDojo：一套综合性人形机器人移动操作基准。任务直接从实际工作流程设计而来，以保留原有的依赖关系和物理约束。HumanoidDojo 包含四种评测设置。主设置在四个逼真的仿真环境中提供 40 项、分三个难度级别的任务，覆盖长时程执行和全身协调的不同挑战。为扩大评估范围，Dex 设置用 20 自由度的手引入四项全身灵巧操作任务；Tac 设置通过八项任务考察触觉反馈的作用；Real 设置通过四项实机任务将评估扩展至仿真之外。除总体任务成功率之外，我们还提供按阶段评估任务进展的细粒度协议。我们系统评测了有代表性的视觉–语言–动作（VLA）、世界动作模型（WAM）和智能体策略，建立基线并描述现有方法的能力及局限。数据集与源代码在项目网站公开。",
+    "abstract_credit": "原文：Erxin Guo, Jiaxu Kang, Yucheng Huang, Jiangbo Pei, Feifan Wen, Senrong Chen, Maosheng Sun, Yujie Wei, Zerong Guan, Kaiyang Li, Xuhua Song, Wenxun Zheng, Shangchen Zhou, Guiping Cao, Weili Guan, Ruiheng Zhang, Xiu Su, Xiaoxiao Long, Qiang Zhang, Sicheng Zhao, Xiaobo Xia, Jufeng Yang, Bo Zhao, Tongliang Liu, Liang Lin, Cewu Lu, Yihong Gong, Tianmiao Wang, Shuo Yang，arXiv:2612.11989v1 投稿摘要元数据（CC0）；中文译文：RoboticsNews（AI 生成）。",
+    "publication_status": "preprint",
+    "code_url": "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark",
+    "data_url": "https://huggingface.co/datasets/HumanoidLab/HumanoidDojo"
+  },
+  {
+    "id": "2026-12-14-pudu-d9",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-10 (Dubai, UAE; event date)",
+    "event_time_bj": "2026-12-10",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "industry",
+    "placement": "industry",
+    "title_original": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot “Smart Mall” at GITEX GLOBAL 2026",
+    "title_zh": "普渡在迪拜展示升级版 D9 与多机器人商场演示",
+    "title_en": "Pudu shows its upgraded D9 and a multi-robot mall demo in Dubai",
+    "summary_zh": "普渡称，升级版双足 D9 在 GITEX 首次面向国际观众亮相。展会还展示轮式双臂 D7 搬箱，再由 T300 把货物运到指定位置。",
+    "summary_en": "Pudu says the upgraded D9 made its international debut at GITEX. A separate demo paired the wheeled dual-arm D7 for box handling with the T300 for delivery.",
+    "why_it_matters_zh": "演示给出了操作与运输交接的实例，不只展示单台人形本体。",
+    "limitations_zh": "属于厂商展会演示，不是客户的常态运营、交付数据或独立性能评测。",
+    "primary_url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+    "topics": [
+      "服务机器人",
+      "物流交接",
+      "硬件"
+    ],
+    "geography": [
+      "中国",
+      "阿联酋"
+    ],
+    "entities": [
+      "普渡机器人",
+      "GITEX GLOBAL"
+    ],
+    "supporting_urls": [],
+    "featured": false,
+    "deployment_stage": "demo",
+    "evidence_status": "official_claim",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 6,
+    "editorial_status": "published"
+  },
+  {
+    "id": "2026-12-14-medtronic-platform",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-11 (Galway, Ireland; date)",
+    "event_time_bj": "2026-12-11",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "industry",
+    "placement": "industry",
+    "title_original": "Medtronic unveils next-generation robotics portfolio to advance the future of surgery",
+    "title_zh": "美敦力公布仍在开发的可配置手术机器人平台",
+    "title_en": "Medtronic outlines a configurable surgical robotics platform",
+    "summary_zh": "美敦力在投资者日公布与 Cornerstone Robotics 合作开发的共同平台，设计上可搭配开放或沉浸式控制台，以及模块式或吊臂式机械臂，吸收 Hugo 与 Sentire 两条产品线的特点。",
+    "summary_en": "At its Investor Day, Medtronic outlined a common platform being developed with Cornerstone Robotics, with options for open or immersive consoles and modular or boom-mounted arms, drawing on Hugo and Sentire.",
+    "why_it_matters_zh": "共同平台若实现，可减少不同手术机器人配置之间的软硬件割裂。",
+    "limitations_zh": "该平台仍在开发、未销售；不能将已有产品的监管许可、临床使用或成效归到新平台。",
+    "primary_url": "https://news.medtronic.com/2026-12-11-Medtronic-unveils-next-generation-robotics-portfolio-to-advance-the-future-of-su",
+    "topics": [
+      "手术机器人",
+      "系统架构",
+      "可配置硬件"
+    ],
+    "geography": [
+      "爱尔兰",
+      "中国香港"
+    ],
+    "entities": [
+      "Medtronic",
+      "Cornerstone Robotics"
+    ],
+    "supporting_urls": [],
+    "featured": false,
+    "deployment_stage": "concept",
+    "evidence_status": "official_claim",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 7,
+    "editorial_status": "published"
+  },
+  {
+    "id": "2026-12-14-space-grade-linux",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-09 (Tokyo, Japan; official dated announcement)",
+    "event_time_bj": "2026-12-09",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "open_source",
+    "placement": "ecosystem",
+    "title_original": "Linux Foundation Launches Space Grade Linux Foundation to Advance Open Source Software for Space Systems",
+    "title_zh": "Space Grade Linux 基金会启动，Open Robotics 作为创始成员加入",
+    "title_en": "Space Grade Linux Foundation launches with Open Robotics among founding members",
+    "summary_zh": "这项源自 ELISA 项目的计划为太空系统提供基于 Yocto 的开源 Linux 参考发行版。基金会公布了首个公开参考构建；Open Robotics 表示将推动与 Space ROS 协调。",
+    "summary_en": "The initiative grew out of ELISA and provides a Yocto-based Linux reference distribution for space systems. The foundation announced a first public reference build, and Open Robotics said it would coordinate with Space ROS.",
+    "why_it_matters_zh": "共用的系统基线与治理有望减少航天机器人软件集成的重复工作。",
+    "limitations_zh": "是开源基础设施与治理公告，不意味着 Space ROS 或参考构建已获得航天任务认证。",
+    "primary_url": "https://www.linuxfoundation.org/press/linux-foundation-launches-space-grade-linux-foundation-to-advance-open-source-software-for-space-systems",
+    "topics": [
+      "Space ROS",
+      "开源基础设施",
+      "空间机器人"
+    ],
+    "geography": [
+      "日本",
+      "国际"
+    ],
+    "entities": [
+      "Linux Foundation",
+      "Open Robotics"
+    ],
+    "supporting_urls": [
+      "https://www.openrobotics.org/blog/2026/12/9/open-robotics-joins-the-space-grade-linux-foundation"
+    ],
+    "featured": false,
+    "deployment_stage": "not_applicable",
+    "evidence_status": "official_claim",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 8,
+    "editorial_status": "published"
+  },
+  {
+    "id": "2026-12-14-ros2-macos-homebrew",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-10 20:31:25 UTC (maintainer announcement)",
+    "event_time_bj": "2026-12-11T04:31:25+08:00",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "open_source",
+    "placement": "ecosystem",
+    "title_original": "Prebuilt ROS 2 Humble, Jazzy and Kilted for macOS (Apple Silicon) via Homebrew: new release",
+    "title_zh": "Apple Silicon 的社区预编译 ROS 2 更新 Humble、Jazzy 和 Kilted",
+    "title_en": "Community ROS 2 binaries for Apple Silicon update Humble, Jazzy and Kilted",
+    "summary_zh": "维护者发布 26.12.10 系列构建，将 Python 3.11 改为由 Homebrew 提供；三条发行线新增 RTAB-Map，Humble 还增加部分 MoveIt 功能。",
+    "summary_en": "The maintainer released 26.12.10-series builds, moved the Python 3.11 dependency into Homebrew, and added RTAB-Map to all three distributions, with additional MoveIt packages on Humble.",
+    "why_it_matters_zh": "免去独立的 Python 安装器，可降低在 Apple Silicon 上搭建原生 ROS 2 工作区的成本。",
+    "limitations_zh": "第三方维护，并非 ROS 官方支持范围的扩展；Humble 和 Jazzy 的部分 Autoware 核心包因 PCL 变更缺席。",
+    "primary_url": "https://discourse.openrobotics.org/t/prebuilt-ros-2-humble-jazzy-and-kilted-for-macos-apple-silicon-via-homebrew-new-release/60803",
+    "topics": [
+      "ROS 2",
+      "macOS",
+      "工具链"
+    ],
+    "geography": [
+      "国际"
+    ],
+    "entities": [
+      "idesign0",
+      "Homebrew"
+    ],
+    "supporting_urls": [
+      "https://github.com/idesign0/homebrew-ros2",
+      "https://discourse.openrobotics.org/t/60803.json"
+    ],
+    "featured": false,
+    "deployment_stage": "not_applicable",
+    "evidence_status": "official_claim",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 9,
+    "editorial_status": "published"
+  },
+  {
+    "id": "2026-12-14-openeta-v2",
+    "issue_date": "2026-12-14",
+    "event_time_original": "2026-12-08 (OpenETA project changelog; date)",
+    "event_time_bj": "2026-12-08",
+    "last_verified_at": "2026-12-14T08:17:37+08:00",
+    "category": "open_source",
+    "placement": "ecosystem",
+    "title_original": "OpenETA: Dual-System v2 & Clean eta0/ Package Layout",
+    "title_zh": "OpenETA 合并双系统 v2 并重组运行环境",
+    "title_en": "OpenETA merges its dual-system v2 harness and reorganizes the runtime",
+    "summary_zh": "OpenMOSS 将运行代码整理到 eta0 包及脚本目录，并在 research 中纳入双系统 v2：为部分请求走简化路径，卡住时可触发视觉诊断与重新交接。",
+    "summary_en": "OpenMOSS reorganized the runtime into an eta0 package and script utilities. Its research harness adds a selective fast path and can trigger visual diagnosis and a new handoff after a stall.",
+    "why_it_matters_zh": "项目在直接动作执行和失败后复核之间提供了一种软件分工。",
+    "limitations_zh": "这是运行框架的代码更新；MuJoCo 相关检查不等于实机验证，也不是 11 月底发布的底座模型。",
+    "primary_url": "https://github.com/OpenMOSS/OpenETA#whats-new",
+    "topics": [
+      "具身智能",
+      "开源软件",
+      "仿真"
+    ],
+    "geography": [
+      "中国"
+    ],
+    "entities": [
+      "OpenMOSS",
+      "OpenETA"
+    ],
+    "supporting_urls": [
+      "https://github.com/OpenMOSS/OpenETA/commit/202c681504fa088a80e02ea21bc626a443a2e965"
+    ],
+    "featured": false,
+    "deployment_stage": "not_applicable",
+    "evidence_status": "official_claim",
+    "score": {
+      "novelty": 2,
+      "impact": 1,
+      "evidence": 2,
+      "utility": 2
+    },
+    "importance_rank": 10,
+    "editorial_status": "published"
+  }
+]
